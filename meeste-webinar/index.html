@@ -38,16 +38,17 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
 <label class="cons"><input type="checkbox" id="ok1"><span>Jah, saada mulle kutse ja webinariga seotud kirjad.</span></label>
 <p class="err" id="err" role="alert"></p>
 <button class="btn block" id="go" type="submit" style="white-space:nowrap;font-size:clamp(14px,4.2vw,18px);padding-left:12px;padding-right:12px">Registreeru TASUTA Webinarile</button>
+<p style="font-size:12px;line-height:1.4;color:var(--mut);margin:10px 0 0;text-align:center">Andmeid kasutame ainult kirjade saatmiseks. Saad igal ajal loobuda. <a href="tingimused.html#privaatsus" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Privaatsuspoliitika</a></p>
 </form></div></div></section>
 <footer class="ft"><span class="fl"><a href="tingimused.html">Tingimused</a><span>·</span><a href="mailto:hendrik@hendrikoviir.com">Kontakt</a></span></footer><script src="joux.js?v=8"></script>
 <script>
-(function(){var $=function(x){return document.getElementById(x)};
+(function(){var $=function(x){return document.getElementById(x)},T0=Date.now();
 $("f").addEventListener("submit",function(ev){var n=$("n").value.trim(),e=$("e").value.trim(),err=$("err");
 $("n").classList.remove("bad");$("e").classList.remove("bad");
 if(!n){ev.preventDefault();$("n").classList.add("bad");err.textContent="Sisesta eesnimi.";return}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){ev.preventDefault();$("e").classList.add("bad");err.textContent="Sisesta korrektne e-post.";return}
 if(!$("ok1").checked){ev.preventDefault();err.textContent="Palun kinnita linnukesega.";return}
-err.textContent="";ev.preventDefault();if($("go").disabled)return;$("go").disabled=true;if($("hp").value){setTimeout(function(){location.href="aitah.html"},1200);return}
+err.textContent="";ev.preventDefault();if($("go").disabled)return;$("go").disabled=true;if($("hp").value||Date.now()-T0<3000){setTimeout(function(){location.href="aitah.html"},1200);return}
 try{sessionStorage.setItem("jx_n",n.split(" ")[0])}catch(x){}
 var src=(new URLSearchParams(location.search).get("src")||new URLSearchParams(location.search).get("utm_source")||"lp");
 px("track","CompleteRegistration");
