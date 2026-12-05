@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="et"><head>
+<style id="boot">html{background:#F1DDF1}html:not(.rdy) body{opacity:0}body{transition:opacity .25s}</style><script>setTimeout(function(){document.documentElement.classList.add("rdy")},1500);document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){document.documentElement.classList.add("rdy")})})</script>
 <!-- Meta Pixel (same dataset as Kompass/AI/Keha). Silent on localhost. Event: CompleteRegistration -->
 <script>
 (function(){var h=location.hostname;
@@ -114,7 +115,7 @@ function wSrc(){return "s1-9-12-"+wTag()}
 <label class="cons"><input type="checkbox" id="ok1"><span>Jah, saada mulle kutse ja soovitusi emailile.</span></label><p class="err" id="err"></p><button class="btn" id="go" type="button"><span class="shim">Broneeri enda koht</span></button></div></div></section>
 <script>
 (function(){
-var STRIPE_10="STRIPE_LINK_K_SEAT", RECEIVER_URL="RECEIVER_URL_PLACEHOLDER", SENDFOX_FORM="SENDFOX_FORM_K", GROUP="https://www.facebook.com/groups/ruuum", WEBINAR_WHEN="Pühapäev 27.12 kell 13:00–17:00", CD_TARGET="27.12.2026 13:00", TUNNEL="Kogemusõhtu 27.12";
+var STRIPE_10="STRIPE_LINK_K_SEAT", RECEIVER_URL="https://script.google.com/macros/s/AKfycbzMiAnvUs-WQsE-cfSAFlNbcv0nwto0u8tTTS5JAAIDqrxYnxz--lGFgcg1o_6rDcdleQ/exec", SENDFOX_FORM="SENDFOX_FORM_K", GROUP="https://www.facebook.com/groups/ruuum", WEBINAR_WHEN="Pühapäev 27.12 kell 13:00–17:00", CD_TARGET="27.12.2026 13:00", TUNNEL="Kogemusõhtu 27.12";
 var $=function(x){return document.getElementById(x)},px=window.px||function(){};
 /* theme: light after sunrise, dark after sunset, Tallinn time (?theme=light|dark to preview) */
 function tallinn(){var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Tallinn",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date()).forEach(function(o){p[o.type]=+o.value});return p}
@@ -142,4 +143,5 @@ $("go").onclick=function(){var n=$("n").value.trim(),e=$("e").value.trim(),t=$("
 })();
 </script>
 <footer class="ft"><span class="fb">Floreo · Ma õitsen</span><span class="fl"><a href="https://elukompass.github.io/tingimused.html#privaatsus">Privaatsus</a><span>·</span><a href="mailto:kaidi@kaidikarilaid.com">Kontakt</a></span></footer><script src="https://elukompass.github.io/assets/kontakt.js"></script>
+<style id="phone-5-12">html body .ft a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}html body .cons,html body .pick2 label{min-height:44px;align-items:center}@media(max-width:480px){html body .btn{max-width:100%;white-space:normal;text-align:center;padding-left:18px;padding-right:18px}}</style>
 </body></html>

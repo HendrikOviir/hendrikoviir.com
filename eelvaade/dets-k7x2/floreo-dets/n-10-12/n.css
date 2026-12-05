@@ -70,3 +70,4 @@ a{color:inherit}
 .tier .bt{display:grid;gap:12px}.tier .bt .btn{width:100%;padding:16px 14px;letter-spacing:.14em;font-size:13.5px}
 @media(max-width:959px){.tiers{grid-template-columns:minmax(0,1fr)}.pg .symw{width:64px;height:64px}}
 .fine a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.vbox{position:relative;max-width:720px;aspect-ratio:16/9;margin:26px auto;border-radius:18px;border:1px solid var(--line);background:#160b09 center/cover no-repeat;overflow:hidden;display:grid;place-items:center}.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vplay{all:unset;cursor:pointer;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}.vplay:focus-visible{outline:2px solid #fff;outline-offset:4px}.pg .when{margin:10px auto 14px}.pg .cd{margin:0 auto 24px}
