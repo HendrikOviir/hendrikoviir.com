@@ -1,0 +1,13 @@
+Naiste õhtu: Julgus alistuda
+Neljapäev 10.12 · Torn 18:00 (22 €) · Zoom 19:00 (tasuta)
+
+Tere {{contact.first_name}}, enne neljapäeva üks mõte Sinuga kaasa.
+
+Kui Sind on kritiseeritud ja kontrollitud, õpid kõvaks jääma. Sellel õhtul on koht, kus ei pea olema tugev ega valmis.
+
+Tule just sellisena, nagu Sa oled: kohapeal Tornis kell 18:00 (22 €) või Zoomis kell 19:00 (tasuta). Meeldetuletus ja kõik üksikasjad on siin:
+
+Uuri toimuva kohta: PAGE_URL_MEELDETULETUS
+
+Voola kui vesi,
+Kaidi

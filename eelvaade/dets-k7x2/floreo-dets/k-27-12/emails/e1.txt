@@ -1,0 +1,13 @@
+Kogemusõhtu: Puudutus
+Pühapäev 27.12 · 13:00–17:00 · Jüri, Torni stuudio + online
+
+Tere {{contact.first_name}}, Sinu koht kogemusõhtul on broneeritud.
+
+Pühapäeval 27.12 kohtume Jüris Torni stuudios. Saad kogeda õrna puudutust, mis aitab kehal ja südamel rahuneda ja end hoituna tunda.
+
+Kui tahad osaleda online, on Zoomi osa kell 15:00–16:00. Kõik vajalik on lehel, mille link on allpool.
+
+Uuri toimuva kohta: PAGE_URL_AITAH
+
+Voola kui vesi,
+Kaidi

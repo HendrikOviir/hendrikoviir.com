@@ -1,0 +1,13 @@
+Kogemusõhtu: Puudutus
+Pühapäev 27.12 · 13:00–17:00 · Jüri, Torni stuudio + online
+
+Tere {{contact.first_name}}, üks mõte enne pühapäeva.
+
+Millal Sa viimati kogesid, et Sa oled hoitud? Jõulude aeg toob esile palju, millest harva räägime.
+
+Kogemusõhtul ei pea midagi tegema. Tule ja lase endal olla. Kõik üksikasjad on siin:
+
+Uuri toimuva kohta: PAGE_URL_MEELDETULETUS
+
+Voola kui vesi,
+Kaidi
