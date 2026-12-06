@@ -1,13 +1,13 @@
 Kingin küllust
 21 päevaga küllusesse · Kaidi Karilaid
 
-Tere {{contact.first_name}}, siin on Sinu külluse afirmatsioon.
+Tere {{contact.first_name}}, siin on Sinu külluse aktivatsioon.
 
 Kuula seda iga hommik 21 päeva, 20 minutit korraga. Lase endal vastu võtta ja usalda, et elu hoiab Sind.
 
 Kuula siit:
 
-Vaata lähemalt: AUDIO_LINK
+Kuula aktivatsiooni: AUDIO_LINK
 
-Voola kui vesi,
+Soojalt,
 Kaidi
