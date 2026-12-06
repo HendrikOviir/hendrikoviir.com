@@ -434,4 +434,16 @@ var rv=document.querySelectorAll(".rv");if("IntersectionObserver" in window){var
 </script>
 <script>(function(){var c=document.getElementById("snowx");if(!c||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var x=c.getContext("2d"),W,H,F=[],d=Math.min(devicePixelRatio||1,2);function rs(){W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);F=[];var n=Math.round(W*H/9000);for(var i=0;i<n;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.5,s:Math.random()*.5+.2,w:Math.random()*Math.PI*2,a:Math.random()*.4+.25})}rs();addEventListener("resize",rs);function f(){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var p=F[i];p.y+=p.s;p.w+=.01;p.x+=Math.sin(p.w)*.3;if(p.y>H+4){p.y=-4;p.x=Math.random()*W}x.globalAlpha=p.a;x.fillStyle="#fff";x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}requestAnimationFrame(f)}requestAnimationFrame(f)})();</script>
 <script src="../assets/kontakt.js"></script>
-<style id="h1one">@media(min-width:640px){html body h1 .big{white-space:nowrap!important;font-size:min(3.4vw,48px)!important;display:block}html body h1{max-width:none!important}}</style></body></html>
+<style id="h1one">@media(min-width:640px){html body h1 .big{white-space:nowrap!important;font-size:min(3.4vw,48px)!important;display:block}html body h1{max-width:none!important}}</style><style id="stack2col">@media(min-width:960px){
+html body section .wrap.narrow:has(.stack){max-width:1040px!important}
+html body .stack{max-width:1000px!important;padding:24px 36px 24px!important}
+html body .stack .vs{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:44px}
+html body .stack .vs li{padding:11px 0!important}
+html body .stack .vs li.grp{padding:4px 0 8px!important}
+html body .stack .vs li:nth-child(5){border-bottom:0}
+html body .stack .tot{margin-top:10px;padding-top:12px}
+html body .stack .rc{max-width:640px;width:100%;margin:0 auto}
+html body .stack .rr{padding:8px 0!important}
+html body .stack .btn.buy{max-width:640px;margin:14px auto 0;display:flex}
+}</style>
+</body></html>
