@@ -1,0 +1,29 @@
+<!doctype html><html lang="et"><head>
+<script>
+(function(){var h=location.hostname;
+if(h==="localhost"||h==="127.0.0.1"||/\.local$/.test(h)||/^192\.168\./.test(h)){window.fbq=function(){}}
+else{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','587447591933718')}
+window.px=function(){try{fbq.apply(null,arguments)}catch(e){}};px('track','PageView')})();
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111217"><meta name="robots" content="noindex">
+<title>Aitäh · Jõu kava</title>
+<style>
+:root{--bg:#111217;--ink:#DFE5EB;--mut:#b9c0c7;--red:#EF233C}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"SF Pro Display",system-ui,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:560px;margin:0 auto;padding:40px 22px;text-align:center}
+.ok{width:64px;height:64px;border-radius:50%;margin:0 auto 22px;display:grid;place-items:center;border:2px solid var(--red);font-size:30px;color:var(--red)}
+h1{font:800 clamp(30px,7vw,44px)/1.06 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+p{margin:0 0 26px;color:var(--mut)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:16px 28px;border-radius:14px;font-weight:800;letter-spacing:.04em;color:var(--ink);text-decoration:none;background:rgba(238,236,232,.06);border:1.5px solid rgba(238,236,232,.78)}
+.by{margin-top:26px;font-size:13px;color:var(--mut)}.by a{color:var(--mut)}
+</style></head><body><main>
+<div class="ok">✓</div>
+<h1>Aitäh! Makse on tehtud.</h1>
+<p>Kirjutan Sulle peagi ja paneme Sinu jõu kava käima.</p>
+<a class="btn" id="wa" href="https://wa.me/37255628934?text=Tere%20Hendrik%2C%20ostsin%20J%C3%B5u%20kava." target="_blank" rel="noopener">KIRJUTA MULLE WHATSAPPIS</a>
+<div class="by">Hendrik Oviir · <a href="/meeste-webinar/tingimused.html">Tingimused</a></div>
+</main>
+<script>
+(function(){var q=new URLSearchParams(location.search),k="trenn_buy_px";try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);px("track","Purchase",{value:59,currency:"EUR",content_name:"Trenn Jõu kava"})}}catch(e){}
+document.getElementById("wa").addEventListener("click",function(){px("trackCustom","KehaWhatsApp",{from:"aitah"})});})();
+</script></body></html>
