@@ -260,7 +260,10 @@ canvas{filter:invert(1) hue-rotate(180deg) saturate(.95) brightness(1.05)!import
 
 /* 15.12: photos keep real colours in light view */
 .orb img,section img{filter:invert(1) hue-rotate(180deg)}
-#route{filter:brightness(1.75) contrast(.78) saturate(.9) invert(1) hue-rotate(180deg)}
+#route{filter:brightness(1.04) contrast(.93) saturate(.95) invert(1) hue-rotate(180deg)}
+#route canvas{filter:none!important;opacity:1!important} /* 15.12 fix: coast+forest shots draw into a canvas; the global canvas un-invert above inverted them a 3rd time = negative photo */
+#route .shot{filter:none!important} /* no night dimming in light view: one even, natural grade */
+#route:after{content:"";position:absolute;inset:0;background:rgba(250,249,255,.14)} /* light veil for text */
 #ground{filter:brightness(1.45) contrast(.82) invert(1) hue-rotate(180deg)!important}
 #globe{mix-blend-mode:normal!important;filter:invert(1) hue-rotate(180deg) brightness(1.15) saturate(1.1)!important;border-radius:50%;clip-path:circle(39.9%);opacity:1!important}
 </style>
