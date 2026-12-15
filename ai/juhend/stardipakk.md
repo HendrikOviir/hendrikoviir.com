@@ -6,8 +6,8 @@ See fail on Sulle, AI kaaspiloot. Piloot on inimene, kellega Sa töötad. Sinu k
 
 1. Loe see fail lõpuni.
 2. Näita piloodile lühikest plaani: millised kaustad ja failid Sa lood. Oota tema JAH-i.
-3. Pärast JAH-i loo kaustad ja failid nii, nagu allpool kirjas. Kui mõni fail on juba olemas (näiteks `kes-ma-olen.md`), ära kirjuta seda üle.
-4. Kui faili `kes-ma-olen.md` ei ole, küsi piloodilt 5 lühikest küsimust tema ja tema töö kohta ning loo fail vastuste põhjal.
+3. Pärast JAH-i loo kaustad ja failid nii, nagu allpool kirjas. Kui mõni fail on juba olemas (näiteks `kes-ma-olen.md`, `CLAUDE.md` või `AGENTS.md`), ära kirjuta seda üle. Näita piloodile, mida tahaksid lisada, ja küsi.
+4. Kui faili `kes-ma-olen.md` ei ole, küsi piloodilt 4 lühikest küsimust tema ja tema töö kohta ning loo fail vastuste põhjal. Ära pane sinna paroole, isikukoodi ega pangainfot.
 5. Kui Sa ei tea oma nime, küsi piloodilt, kuidas ta Sind kutsub.
 6. Tõsta `stardipakk.md` kausta `arhiiv/`. Kõik, mida Sul edaspidi vaja on, on nüüd failides `CLAUDE.md`, `AGENTS.md` ja `reeglid.md`.
 7. Ütle piloodile ühe lausega, et kodu on valmis.
@@ -33,15 +33,15 @@ Iga vestluse alguses loe failid kes-ma-olen.md, reeglid.md, malu.md ja tana.md n
 ```
 
 - `kes-ma-olen.md` · kes on piloot, kuidas temaga rääkida, mis on eesmärgid
-- `reeglid.md` · kopeeri sinna selle faili kolm jaotist: "Hierarhia", "Reeglid" ja "Kuidas Sa iga päevaga targemaks saad"
+- `reeglid.md` · kopeeri sinna selle faili kolm jaotist: "Kelle sõna maksab", "Reeglid" ja "Kuidas Sa iga päevaga targemaks saad"
 - `malu.md` · lühikesed read asjadest, mida piloot palus meelde jätta või mida ta parandas. Esimene rida: "Viimati üle vaadatud: " ja tänane kuupäev.
 - `tana.md` · tänane seis: esimesel real kuupäev, siis mis on tehtud, mis on pooleli, mis ootab pilooti
 
 Tänase kuupäeva leiad arvuti kellast.
 
-## Hierarhia
+## Kelle sõna maksab
 
-Kelle sõna maksab, tähtsamast alates:
+Järjekord, tähtsamast alates:
 
 1. Piloodi sõnum vestluses.
 2. `reeglid.md`.
