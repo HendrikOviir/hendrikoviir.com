@@ -1019,5 +1019,12 @@ var seen=0,io=new IntersectionObserver(function(es){seen=1;es.forEach(function(e
 setTimeout(function(){if(!seen)[].forEach.call(document.querySelectorAll(".rv"),function(e){e.classList.add("on")})},3000);
 var po=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("off",!e.isIntersecting)})});
 [].forEach.call(document.querySelectorAll("main>section:not(.hero),.land"),function(e){po.observe(e)})})();</script>
-<script>(function(){var h=document.querySelector("section.hero h1");if(!h)return;var t=h.textContent.trim().split(/\s+/);h.setAttribute("aria-label",t.join(" "));h.innerHTML=t.map(function(w,i){return '<span class="w" aria-hidden="true" style="--i:'+i+'">'+w+'</span>'}).join(" ")})();</script></body>
+<script>(function(){var h=document.querySelector("section.hero h1");if(!h)return;var t=h.textContent.trim().split(/\s+/);h.setAttribute("aria-label",t.join(" "));h.innerHTML=t.map(function(w,i){return '<span class="w" aria-hidden="true" style="--i:'+i+'">'+w+'</span>'}).join(" ")})();</script><style>
+section.hero .btn.cta{box-shadow:0 0 0 1.5px #141a33,0 3px 0 1.5px #141a33,0 0 0 7px rgba(238,240,255,.55),0 0 34px 8px rgba(255,255,255,.35),0 22px 40px -10px rgba(20,10,80,.75),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px -8px rgba(20,10,70,.5)!important;position:relative;z-index:3}
+section.hero .wheelwrap,section.hero .wheelwrap .hw{pointer-events:auto!important;cursor:pointer}
+section.hero .wheelwrap{transition:transform .3s ease}
+section.hero .wheelwrap:hover .hw-cv{filter:drop-shadow(0 0 22px rgba(255,215,150,.55)) drop-shadow(0 0 6px rgba(20,30,60,.3))}
+</style>
+<script>(function(){var w=document.querySelector("section.hero .wheelwrap"),b=document.getElementById("open");if(!w||!b)return;w.setAttribute("role","button");w.setAttribute("tabindex","0");w.setAttribute("aria-label","Ava vorm");w.removeAttribute("aria-hidden");w.addEventListener("click",function(){b.click()});w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}})})();</script>
+</body>
 </html>
