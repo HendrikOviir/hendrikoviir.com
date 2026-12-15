@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#3d5a9e">
+<!-- Meta pixel 587447591933718 + PostHog: same snippets as index.html (silent on file:// / localhost) -->
+<script>
+(function(){var h=location.hostname;
+if(location.protocol==="file:"||h==="localhost"||h==="127.0.0.1"||/\.local$/.test(h)||/^192\.168\./.test(h)){window.fbq=function(){}}
+else{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','587447591933718')}
+window.px=function(){try{fbq.apply(null,arguments)}catch(e){}};px('track','PageView')})();
+</script>
+<script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+if(/^https?:$/.test(location.protocol)&&!/^localhost$|^127\.|^192\.168\./.test(location.hostname))posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https://eu.i.posthog.com',person_profiles:'identified_only',mask_all_text:true,mask_all_element_attributes:true,disable_session_recording:true});</script>
+<script>(function(){var h=location.hostname;if(location.protocol==="file:"||h==="localhost"||h==="127.0.0.1"||/\.local$/.test(h)||/^192\.168\./.test(h)){try{posthog.opt_out_capturing()}catch(e){}}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>AI Kaaspiloot · Sinu vastused</title>
+<style>
+*{box-sizing:border-box}html{background:#3d5a9e}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#262c58;font:17px/1.55 "Manrope",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overflow-x:clip;
+ background:linear-gradient(180deg,rgba(254,254,255,0) 78%,#FEFEFF 100%),url(a/sea.webp) 50% 100%/max(100%,1300px) auto no-repeat,radial-gradient(ellipse 60% 24% at 50% 62%,rgba(255,252,247,.9),rgba(255,241,230,.5) 25%,rgba(255,236,228,0) 72%),linear-gradient(180deg,#3d5a9e 0%,#6f8fc9 20%,#a9bfe4 38%,#e9cfd3 52%,#f7dcc9 60%,#fdf3ea 70%,#FEFEFF 100%)}
+#bg{display:none}
+header.top{padding:22px 20px 0;display:flex;justify-content:center}
+.brand{display:flex;align-items:center;gap:10px;font:700 15px/1 "Manrope",sans-serif;letter-spacing:.02em;color:#141a33}
+.brand svg,.brand .dot{display:none}
+header.top .brand{background:rgba(236,240,250,.9);border:1px solid rgba(99,49,251,.18);padding:9px 18px;border-radius:999px}
+main{flex:1;width:min(600px,100% - 28px);margin:0 auto;padding:clamp(20px,5vh,48px) 0 clamp(90px,16vh,160px);display:flex;flex-direction:column;gap:18px}
+.card{background:linear-gradient(180deg,rgba(236,240,250,.95),rgba(244,242,249,.95));border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:clamp(22px,4.5vw,36px);text-align:center;box-shadow:0 -1px 0 0 #6331FB,0 -4px 22px -10px #6331FB,0 0 0 1px rgba(99,49,251,.07),0 26px 50px -26px rgba(30,40,110,.45)}
+.ok{width:54px;height:54px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:#6331FB;color:#88F9C0;font:800 26px/1 "Manrope",sans-serif;box-shadow:0 0 0 6px rgba(99,49,251,.14)}
+h1{margin:0 0 10px;font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05;background:linear-gradient(180deg,#141a33 18%,#2c2a8c 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#141a33}
+h2{margin:0 0 8px;font-size:clamp(20px,3.4vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.15;color:#141a33}
+.lead{margin:0 0 8px;font-size:clamp(17px,2.6vw,20px);font-weight:600;color:#141a33;line-height:1.4}
+.small{margin:0 0 4px;font-size:15px;color:#2b3350}
+.kick{margin:0 0 10px;font:700 12.5px/1.2 "Manrope",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#5a2ee0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+/* button v2 = index.html: grounded, gloss, black outline, purple-mint light moving round the edge */
+@property --ba{syntax:"<angle>";initial-value:0deg;inherits:false}
+.btn{all:unset;cursor:pointer;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:15px 34px;border-radius:999px;font:700 17px/1.2 "Manrope",sans-serif;letter-spacing:.01em;color:#F8F8FC;text-decoration:none;text-align:center;border:2.5px solid transparent;
+ background:linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 46%,rgba(255,255,255,0) 50%,rgba(20,10,70,.14) 100%) padding-box,radial-gradient(120% 140% at 50% 38%,#9a78ff 0%,#6a3df0 45%,#4320c4 100%) padding-box,conic-gradient(from var(--ba),#3a1aa8 0deg,#b9a2ff 70deg,#88f9c0 110deg,#b9a2ff 150deg,#3a1aa8 220deg,#3a1aa8 360deg) border-box;
+ box-shadow:0 0 0 1.5px #141a33,0 3px 0 1.5px #141a33,0 16px 30px -10px rgba(40,20,120,.6),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -8px 14px -8px rgba(20,10,70,.5);text-shadow:0 1px 2px rgba(20,10,70,.45);animation:btnspin 3.6s linear infinite;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+@keyframes btnspin{to{--ba:360deg}}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px #141a33,0 5px 0 1.5px #141a33,0 22px 36px -10px rgba(40,20,120,.7),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -8px 14px -8px rgba(20,10,70,.5)}
+.btn:active{transform:translateY(2px);box-shadow:0 0 0 1.5px #141a33,0 1px 0 1.5px #141a33,inset 0 2px 6px rgba(20,10,70,.5)}
+.btn[disabled]{opacity:.45;cursor:default;animation:none}
+.btn2{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 28px;border-radius:999px;font:700 17px/1.2 "Manrope",sans-serif;text-decoration:none;color:#141a33;background:rgba(244,246,252,.92);border:1.5px solid rgba(99,49,251,.35)}
+.btn:focus-visible,.btn2:focus-visible{outline:3px solid #6331FB;outline-offset:3px}
+footer{padding:12px 20px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+footer a{color:#141a33;font-size:13.5px;text-underline-offset:3px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.btn{animation:none;transition:none}}
+.links{margin:18px 0 0;font-size:15px}.links a{color:#141a33;font-weight:700;text-underline-offset:3px;padding:6px 4px}
+</style>
+<script>/* ?src= tracking: read from URL (or this visit's earlier page), keep it, pass it on in every internal link */
+(function(){var s="";try{s=new URLSearchParams(location.search).get("src")||new URLSearchParams(location.search).get("utm_source")||sessionStorage.getItem("aij_src")||""}catch(e){}
+s=String(s).replace(/[^\w.-]/g,"").slice(0,40);window.AIJ_SRC=s;try{if(s)sessionStorage.setItem("aij_src",s)}catch(e){}
+window.aijLink=function(h){if(!s||/^(https?:|mailto:|tel:|#)/.test(h))return h;var p=h.split("#");return p[0]+(p[0].indexOf("?")>-1?"&":"?")+"src="+encodeURIComponent(s)+(p[1]?"#"+p[1]:"")};
+function run(){[].forEach.call(document.querySelectorAll("a[href]"),function(a){if(a.hasAttribute("data-keep"))return;a.setAttribute("href",aijLink(a.getAttribute("href")))})}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",run):run()})();</script>
+<script>/* once-per-visit events: Meta pixel via px(), PostHog via ph(); each name fires once (sessionStorage guard) */
+window.aijOnce=function(k,fn){var key="aij_ev_"+k;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}try{fn()}catch(e){}};
+window.ph=function(n,p){try{posthog.capture(n,Object.assign({src:window.AIJ_SRC||"direct"},p||{}))}catch(e){}};</script>
+<style>
+body{background:radial-gradient(ellipse at 80% 0%,#e0e6ff,transparent 58%),linear-gradient(145deg,#f7fbff,#f8f5ff 75%,#fff5ed);color:#18214c}
+main{width:min(700px,91vw);padding:clamp(35px,8vh,95px) 0}
+.card{background:#ffffffeb;border:1px solid #fff;box-shadow:0 20px 70px #31377714;text-align:left;padding:clamp(22px,5vw,48px)}
+.tag{font-weight:800;color:#5938cf;letter-spacing:.04em;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.04em;margin:0 0 20px;color:#191c4a}
+dl{margin:24px 0}dl div{display:grid;grid-template-columns:36% 1fr;border-bottom:1px solid #dfe4f5;padding:12px 0;gap:8px}dt{color:#535d82;font-size:15px}dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+.btn{margin:10px 0;text-align:center;max-width:100%}#calb[hidden]{display:none}
+@media(max-width:520px){dl div{grid-template-columns:1fr;gap:2px}.btn{width:100%;padding-inline:14px}}
+</style></head><body><main><section class="card">
+<p class="tag">AI Kaaspiloot</p><h1>Sinu vastused</h1><p id="hello"></p><dl id="answers"></dl>
+<h2 id="path"></h2><p id="intro"></p><a id="action" class="btn" data-keep></a>
+</section></main><script>
+const el=id=>document.getElementById(id);
+let data={},name="";try{data=JSON.parse(sessionStorage.getItem("aij_summary")||"{}");name=sessionStorage.getItem("aij_n")||""}catch(e){}
+const g=(new URLSearchParams(location.search).get("g")||data.group||"A").toUpperCase();
+const paths={A:["Õpin ise","Alusta kolmest lihtsast tööst. Seejärel ühenda oma kalender, e-post ja Google Drive.","Alusta tööd Kaaspiloodiga","juhend/boonus.html"],
+B:["Teeme koos","Vaata, kuidas anda Kaaspiloodile esimesed kolm tööd, ühendada töövahendid ja edasi õppida.","Ava koolituse harjutused","koolitus.html"],
+C:["Valmislahendus","Valmistan Sinu vastuste põhjal ette lahenduse arhitektuuriplaani. Vaatame selle 30-minutilises Zoomi kõnes koos läbi.","Broneeri endale videokõne",location.protocol==="file:"?"broneeri.html":"/kalender/"]};
+if(data.group===g){el("hello").textContent=name?"Aitäh, "+name+"! Siin on Sinu vastuste kokkuvõte.":"Aitäh, et täitsid vormi.";
+for(const [k,l] of Object.entries({"Valik":"Soovid aega säästa","AI tase":"AI kogemus","Tunnid":"Arvutis päevas","30 päeva":"30 päeva eesmärk","Eelarve":"Sinu valik"})){
+if(!data[k])continue;const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=l;dd.textContent=data[k].replace(/^(DIY|DWY|DFY) · /,"");row.append(dt,dd);el("answers").append(row)}}
+else{el("answers").hidden=true;document.querySelector("h1").textContent="Sinu järgmine samm"}
+const [title,intro,label,url]=paths[g]||paths.A;el("path").textContent=title;el("intro").textContent=intro;el("action").textContent=label;el("action").href=aijLink(url);
+el("action").onclick=()=>ph("result_click",{group:g});ph("result_view",{group:g});
+</script></body></html>

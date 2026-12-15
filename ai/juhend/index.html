@@ -202,7 +202,24 @@ pre{font-size:15.5px!important;line-height:1.5!important;padding:10px 14px;margi
  html body .step .bd .sig{margin:4px 0 0!important;padding-top:5px!important}
  html body .step .bd .btn{min-height:34px!important;padding:6px 20px!important}
 }.sh>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.sh>div .lab{margin:0!important;white-space:nowrap}.sh>div h2{margin:0!important}
-</style></head><body>
+</style><script>
+(function(){var h=location.hostname;
+if(location.protocol==="file:"||h==="localhost"||h==="127.0.0.1"||/\.local$/.test(h)||/^192\.168\./.test(h)){window.fbq=function(){}}
+else{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','587447591933718')}
+window.px=function(){try{fbq.apply(null,arguments)}catch(e){}};px('track','PageView')})();
+</script>
+<script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+if(/^https?:$/.test(location.protocol)&&!/^localhost$|^127\.|^192\.168\./.test(location.hostname))posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https://eu.i.posthog.com',person_profiles:'identified_only',mask_all_text:true,mask_all_element_attributes:true,disable_session_recording:true});</script>
+<script>(function(){var h=location.hostname;if(location.protocol==="file:"||h==="localhost"||h==="127.0.0.1"||/\.local$/.test(h)||/^192\.168\./.test(h)){try{posthog.opt_out_capturing()}catch(e){}}})();</script>
+<script>/* ?src= tracking: read from URL (or this visit's earlier page), keep it, pass it on in every internal link */
+(function(){var s="";try{s=new URLSearchParams(location.search).get("src")||new URLSearchParams(location.search).get("utm_source")||sessionStorage.getItem("aij_src")||""}catch(e){}
+s=String(s).replace(/[^\w.-]/g,"").slice(0,40);window.AIJ_SRC=s;try{if(s)sessionStorage.setItem("aij_src",s)}catch(e){}
+window.aijLink=function(h){if(!s||/^(https?:|mailto:|tel:|#)/.test(h))return h;var p=h.split("#");return p[0]+(p[0].indexOf("?")>-1?"&":"?")+"src="+encodeURIComponent(s)+(p[1]?"#"+p[1]:"")};
+function run(){[].forEach.call(document.querySelectorAll("a[href]"),function(a){if(a.hasAttribute("data-keep"))return;a.setAttribute("href",aijLink(a.getAttribute("href")))})}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",run):run()})();</script>
+<script>/* once-per-visit events: Meta pixel via px(), PostHog via ph(); each name fires once (sessionStorage guard) */
+window.aijOnce=function(k,fn){var key="aij_ev_"+k;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}try{fn()}catch(e){}};
+window.ph=function(n,p){try{posthog.capture(n,Object.assign({src:window.AIJ_SRC||"direct"},p||{}))}catch(e){}};</script><script>ph("guide_view")</script></head><body>
 <main class="wrap">
 <header class="cover" id="top">
 
@@ -281,8 +298,7 @@ Loe fail läbi ja ütle mulle oma sõnadega, kes ma olen ja kuidas Sa minuga tö
 </div></section>
 <section class="step plain"><div class="sh"><div><h2>Järgmine samm</h2></div></div><div class="bd">
 <p>Kui esimesed 4 sammu on tehtud, saab AI alustada Sinu eest juba esimesi lihtsamaid töid.</p>
-<p>Kui tahad, et ma näitaksin Sulle, kuidas Su agent saaks olla efektiivsem ja mida ta võiks edaspidi Sinu eest täiesti autopiloodil ära tegema hakata, täida see lühike küsimustik:</p>
-<p><a class="btn" href="https://hendrikoviir.com/ai/kysimustik.html?src=ohkutous-plaan">Ava küsimustik</a></p>
+<p>Alusta ühest väikesest ülesandest. Anna Kaaspiloodile kolm dokumenti ja palu tal neist koostada üheleheküljeline kokkuvõte.</p>
 <p class="sig">Hendrik Oviir · <a href="mailto:hendrik@hendrikoviir.com">hendrik@hendrikoviir.com</a></p>
 </div></section>
 
