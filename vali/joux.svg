@@ -6,11 +6,7 @@
 <g opacity=".32">
 <path d="M14 8 h26 v40 h40 v-40 h26 v104 h-26 v-40 h-40 v40 h-26 Z" fill="url(#r)"/>
 </g>
-<!-- crown -->
-<g fill="#F08A4B" transform="translate(45,22)">
-<path d="M0 16 L2 3 L8 9 L15 0 L22 9 L28 3 L30 16 Z"/>
-</g>
 <!-- word -->
-<text x="60" y="78" text-anchor="middle" font-family="Manrope,'Arial Black',sans-serif" font-weight="800" font-size="34" letter-spacing="-1" fill="#7A2420" transform="translate(2,2)">JÕUX</text>
-<text x="60" y="78" text-anchor="middle" font-family="Manrope,'Arial Black',sans-serif" font-weight="800" font-size="34" letter-spacing="-1" fill="url(#r)">JÕUX</text>
+<text x="60" y="72" text-anchor="middle" font-family="Manrope,'Arial Black',sans-serif" font-weight="800" font-size="34" letter-spacing="-1" fill="#7A2420" transform="translate(2,2)">JÕUX</text>
+<text x="60" y="72" text-anchor="middle" font-family="Manrope,'Arial Black',sans-serif" font-weight="800" font-size="34" letter-spacing="-1" fill="url(#r)">JÕUX</text>
 </svg>
