@@ -19,29 +19,28 @@ posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https
 :root{--bg:#01010D;--bg2:#070620;--ink:#EEECF8;--mut:#B9B5D3;--jade:#A58BFF;--acc:#88F9C0;--line:rgba(165,139,255,.22)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:radial-gradient(120% 80% at 50% 0%,#1b1547 0%,var(--bg2) 45%,var(--bg) 100%) fixed;color:var(--ink);font-family:"Manrope",-apple-system,system-ui,sans-serif;min-height:100%}
-main{max-width:560px;margin:0 auto;padding:56px 22px 48px;text-align:center}
-.me{width:108px;height:108px;border-radius:50%;object-fit:cover;border:2px solid var(--line);box-shadow:0 0 40px rgba(165,139,255,.35)}
-h1{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-top:18px}
-h2{font-size:clamp(28px,7.5vw,40px);font-weight:800;line-height:1.12;margin-top:14px;letter-spacing:-.01em}
+main{max-width:520px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 18px max(14px,env(safe-area-inset-bottom));text-align:center}
+.me{align-self:center;width:clamp(64px,11svh,104px);height:clamp(64px,11svh,104px);border-radius:50%;object-fit:cover;border:2px solid var(--line);object-position:50% 8%;box-shadow:0 0 40px rgba(165,139,255,.35)}
+h1{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-top:clamp(8px,1.6svh,16px)}
+h2{font-size:clamp(19px,5.6vw,34px);white-space:nowrap;font-weight:800;line-height:1.15;margin-top:clamp(6px,1.2svh,12px);letter-spacing:-.01em}
 h2 i{font-style:normal;color:var(--jade)}
-.sub{color:var(--mut);font-size:17px;line-height:1.5;margin-top:12px}
-.cards{display:grid;gap:14px;margin-top:34px;text-align:left}
-a.c{display:flex;align-items:center;gap:16px;padding:20px 20px;border-radius:20px;background:rgba(238,236,248,.05);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.sub{color:var(--ink);opacity:.86;font-size:clamp(15px,4.1vw,17px);line-height:1.5;margin-top:clamp(10px,1.8svh,16px);font-style:italic}
+.cards{display:grid;gap:clamp(8px,1.4svh,14px);margin-top:clamp(16px,3svh,30px);text-align:left}
+a.c{display:flex;align-items:center;gap:16px;padding:clamp(12px,1.9svh,20px) 16px;border-radius:18px;background:rgba(238,236,248,.05);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
 a.c:hover,a.c:focus-visible{transform:translateY(-2px);background:rgba(165,139,255,.12);border-color:var(--jade);outline:none}
-.ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:rgba(165,139,255,.14)}
-.t{display:block;font-size:20px;font-weight:800}.d{display:block;font-size:15px;color:var(--mut);margin-top:3px;line-height:1.4}
+.ic{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:rgba(165,139,255,.14)}
+.t{display:block;font-size:18px;font-weight:800}.d{display:block;font-size:14px;color:var(--mut);margin-top:3px;line-height:1.4}
 .ar{margin-left:auto;font-size:22px;color:var(--jade)}
-footer{margin-top:40px;font-size:13px;color:var(--mut);opacity:.7}
+footer{margin-top:clamp(12px,2.5svh,32px);font-size:13px;color:var(--mut);opacity:.7}
 </style></head><body>
 <main>
 <img class="me" src="/ai/a/hendrik.webp" alt="Hendrik Oviir">
 <h1>Hendrik Oviir</h1>
-<h2>Treening 💪 <i>•</i> Teadvus 🌀 <i>•</i> AI 🌐</h2>
-<p class="sub">Vali oma tee 👇</p>
+<p class="sub">„Tugev keha, kõrge sagedus ja äri, mis töötab ka siis, kui sina puhkad. See on vabadus, mida ma ise elan ja sulle näitan.“</p>
 <div class="cards">
-<a class="c" data-tee="treening" href="/trenn/"><span class="ic">💪</span><span><span class="t">Treening</span><span class="d">Sinu vormi plaan · 2 minutit</span></span><span class="ar">→</span></a>
-<a class="c" data-tee="teadvus" href="/kompass/"><span class="ic">🌀</span><span><span class="t">Teadvus</span><span class="d">Leia oma kurss · Kompass 1 min</span></span><span class="ar">→</span></a>
-<a class="c" data-tee="ai" href="/ai/"><span class="ic">🌐</span><span><span class="t">AI</span><span class="d">AI Kaaspiloot · tasuta plaan</span></span><span class="ar">→</span></a>
+<a class="c" data-tee="ai" href="/ai/"><span class="ic"><svg viewBox="0 0 34 28" width="30" height="26"><path d="M3 26 L17 3 L31 26" fill="none" stroke="#FF9A3C" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 26 L17 12 L25 26" fill="none" stroke="#6FB8FF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span><span class="t">AI</span><span class="d">AI Kaaspiloot · tasuta plaan</span></span><span class="ar">→</span></a>
+<a class="c" data-tee="teadvus" href="/kompass/"><span class="ic"><img src="/vali/helm.png" alt="" width="40" height="40" style="border-radius:50%"></span><span><span class="t">Teadvus</span><span class="d">Leia oma kurss · 1 min</span></span><span class="ar">→</span></a>
+<a class="c" data-tee="treening" href="/trenn/"><span class="ic"><img src="/vali/joux.svg" alt="" width="40" height="40"></span><span><span class="t">Treening</span><span class="d">Sinu vormi plaan · 2 minutit</span></span><span class="ar">→</span></a>
 </div>
 <footer>hendrikoviir.com</footer>
 </main>
