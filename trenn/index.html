@@ -124,8 +124,8 @@ function result(){done=true;i=path.length;rings();back.hidden=true;foot.innerHTM
  var a=el("a","btn","JAH, SOOVIN ALUSTADA TÄNA");a.href=BUY;a.target="_blank";a.rel="noopener";a.onclick=function(){px("track","InitiateCheckout",{value:59,currency:"EUR",content_name:"JOUD "+code})};box.appendChild(a);
  box.appendChild(el("p","trust","☑️ 30-päevane raha tagasi garantii"));box.appendChild(el("p","trust","🤝 Kogemus: 17 aastat, 1600+ meest"));q.appendChild(box);
  if(WA_NR){var msg="Tere Hendrik! Tegin vormi testi"+(A.Nimi?" ("+A.Nimi+")":"")+". Minu rada: "+code+". Mul on küsimus:";var wa=el("a","btn g","KÜSI HENDRIKULT WHATSAPPIS");wa.href="https://wa.me/"+WA_NR+"?text="+encodeURIComponent(msg);wa.target="_blank";wa.rel="noopener";wa.onclick=function(){px("trackCustom","KehaWhatsApp")};q.appendChild(wa)}
- var lg=el("p","legal");lg.innerHTML='<a href="'+PRIV+'" target="_blank" rel="noopener">Privaatsuspoliitika</a> · <a href="'+TERMS+'" target="_blank" rel="noopener">Müügitingimused</a>';q.appendChild(lg);
- q.appendChild(el("p","disc","Üldine info, mitte meditsiiniline nõuanne. Kui Sul on terviseprobleeme, räägi enne arstiga."));window.scrollTo(0,0)}
+ var lg=el("p","legal");lg.innerHTML='<a href="/meeste-webinar/tingimused.html" target="_blank" rel="noopener">Tingimused</a>';q.appendChild(lg);
+ window.scrollTo(0,0)}
 back.onclick=function(){if(i>0&&!done){i--;render()}};
 $("start").onclick=function(){$("hero").style.display="none";$("app").style.display="block";px("trackCustom","KehaQuizStart");render();window.scrollTo(0,0)};
 })();
