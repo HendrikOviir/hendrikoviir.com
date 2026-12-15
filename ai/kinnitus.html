@@ -76,15 +76,31 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.04em;margin:
 dl{margin:24px 0}dl div{display:grid;grid-template-columns:36% 1fr;border-bottom:1px solid #dfe4f5;padding:12px 0;gap:8px}dt{color:#535d82;font-size:15px}dd{margin:0;font-weight:650;overflow-wrap:anywhere}
 .btn{margin:10px 0;text-align:center;max-width:100%}#calb[hidden]{display:none}
 @media(max-width:520px){dl div{grid-template-columns:1fr;gap:2px}.btn{width:100%;padding-inline:14px}}
-</style><style>main{width:min(960px,91vw)}h1,.tag{text-align:center}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center}.pair img,.pair video{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 25%;border-radius:16px}.pair ul{padding-left:20px;font-size:15px}.pair li+li{margin-top:10px}.btn2{box-sizing:border-box;text-align:center}@media(max-width:720px){.pair{grid-template-columns:1fr}.details{grid-row:1}}</style></head><body>
+</style><style>
+main{width:min(1040px,92vw);padding:clamp(28px,6vh,70px) 0}h1,.tag{text-align:center}h1{margin-bottom:26px;background:none;-webkit-text-fill-color:#fff;color:#fff;text-shadow:0 2px 22px rgba(20,30,80,.45)}.tag{color:#e4ecff}
+.pair:has(.vid[hidden]){grid-template-columns:minmax(0,560px);justify-content:center}.pair:has(.vid[hidden]) .details{grid-row:1}
+.pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start;background:rgba(236,240,250,.94)}
+.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#141a33;display:block}
+.vid[hidden]{display:none!important}
+.notes{list-style:none;margin:18px 0 0;padding:0;font-size:16px;font-weight:600;color:#141a33}
+.notes li{position:relative;padding-left:26px}.notes li+li{margin-top:10px}
+.notes li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;background:#6331FB;box-shadow:0 0 0 4px rgba(136,249,192,.45)}
+.details h2{margin:0 0 6px}.details p{margin:0 0 10px;color:#2b3350}.details .lead{color:#141a33;font-size:19px;margin:12px 0 14px}
+.details .btns{justify-content:stretch}.details small{color:#535d82;font-size:15px;margin:0 0 2px}
+.btn,.btn2{box-sizing:border-box;text-align:center;width:100%}
+@media(max-width:720px){.pair{grid-template-columns:1fr}.details{grid-row:1}}
+</style></head><body>
 <main><p class="tag">AI Kaaspiloot</p><h1>Broneering õnnestus!</h1>
-<section class="card pair"><div><img src="a/hendrik.webp?v=2" alt="Hendrik Oviir">
-<ul><li>Vali rahulik koht ja kontrolli internetiühendust.</li><li>Kui midagi tuleb vahele, anna mulle palun aegsasti teada. Vasta lihtsalt kinnituskirjale.</li></ul></div>
+<section class="card pair"><div class="left">
+<!-- TODO: video slot. Paste the video embed URL here (e.g. YouTube/Vimeo/Loom embed link) and the slot appears; empty = stays hidden. -->
+<iframe class="vid" id="vid" data-src="" title="Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" hidden></iframe>
+<ul class="notes"><li>Vali rahulik koht, hea internetiühendus</li><li>Anna kindlasti ette teada, kui midagi peaks vahele tulema</li></ul></div>
 <div class="details"><h2>Diagnostika kõne</h2><p>Hendrik Oviir · 30 minutit · Zoom</p><p id="line" class="lead">Kutse koos Zoomi lingiga tuleb Sinu e-postile.</p>
-<p>Vaatame koos üle, millise töö saaks AI Sinu eest ära teha. Võta kaasa üks konkreetne näide.</p>
 <div class="btns" id="calb" hidden><small>Kui kutse on juba kalendris, ei pea Sa seda uuesti lisama.</small>
 <a class="btn" id="gcal" data-keep target="_blank" rel="noopener">Lisa Google’i kalendrisse</a>
-<a class="btn2" id="ics" data-keep download="diagnostika.ics">Lisa Apple’i või muusse kalendrisse</a></div></div></section></main>
+<a class="btn2" id="ics" data-keep download="diagnostika.ics">Lisa Apple’i või muusse kalendrisse</a>
+<a class="btn2" id="outl" data-keep target="_blank" rel="noopener">Lisa Outlooki kalendrisse</a></div></div></section></main>
+<script>(function(){var v=document.getElementById("vid"),u=v.getAttribute("data-src");if(u){v.src=u;v.hidden=false}})();</script>
 <script>(function(){
  /* The booked time comes in the URL (?d=YYYY-MM-DD&t=HH:MM, Tallinn time, set by broneeri.html). Fallback: this visit's sessionStorage. Opened without either: plain line, no calendar buttons. */
  var d="",t="",nm="";
@@ -104,6 +120,8 @@ dl{margin:24px 0}dl div{display:grid;grid-template-columns:36% 1fr;border-bottom
  var s=utc(d,t),e=new Date(s.getTime()+30*60000),T="Diagnostika kõne · AI automatsioonid",DET="Kutse koos Zoomi lingiga tuleb Sinu e-postile.";
  document.getElementById("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(T)+"&dates="+z(s)+"/"+z(e)+"&details="+encodeURIComponent(DET)+"&location=Zoom";
  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Hendrik Oviir//AI//ET","BEGIN:VEVENT","UID:"+z(s)+"-ai-kone@hendrikoviir.com","DTSTAMP:"+z(new Date()),"DTSTART:"+z(s),"DTEND:"+z(e),"SUMMARY:"+T,"DESCRIPTION:"+DET,"LOCATION:Zoom",...["-P1D","-PT1H"].flatMap(x=>["BEGIN:VALARM","TRIGGER:"+x,"ACTION:DISPLAY","DESCRIPTION:"+T,"END:VALARM"]),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+ var iso=function(x){return x.toISOString().replace(/\.\d{3}Z$/,"Z")};
+ document.getElementById("outl").href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject="+encodeURIComponent(T)+"&startdt="+encodeURIComponent(iso(s))+"&enddt="+encodeURIComponent(iso(e))+"&body="+encodeURIComponent(DET)+"&location=Zoom";
  document.getElementById("ics").href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
  document.getElementById("calb").hidden=false;
  /* tracking: PageView = pixel snippet in <head>. Schedule + booking_done already fired on broneeri.html. */

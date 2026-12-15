@@ -63,21 +63,25 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",run
 window.aijOnce=function(k,fn){var key="aij_ev_"+k;try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,"1")}catch(e){}try{fn()}catch(e){}};
 window.ph=function(n,p){try{posthog.capture(n,Object.assign({src:window.AIJ_SRC||"direct"},p||{}))}catch(e){}};</script>
 <style>
-body{background:radial-gradient(ellipse at 80% 0%,#e0e6ff,transparent 58%),linear-gradient(145deg,#f7fbff,#f8f5ff 75%,#fff5ed);color:#18214c}
-main{width:min(700px,91vw);padding:clamp(35px,8vh,95px) 0}
-.card{background:#ffffffeb;border:1px solid #fff;box-shadow:0 20px 70px #31377714;text-align:left;padding:clamp(22px,5vw,48px)}
-.tag{font-weight:800;color:#5938cf;letter-spacing:.04em;margin:0 0 12px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.04em;margin:0 0 20px;color:#191c4a}
-dl{margin:24px 0}dl div{display:grid;grid-template-columns:36% 1fr;border-bottom:1px solid #dfe4f5;padding:12px 0;gap:8px}dt{color:#535d82;font-size:15px}dd{margin:0;font-weight:650;overflow-wrap:anywhere}
-.btn{margin:10px 0;text-align:center;max-width:100%}#calb[hidden]{display:none}
-@media(max-width:520px){dl div{grid-template-columns:1fr;gap:2px}.btn{width:100%;padding-inline:14px}}
+/* quiz end: sky look like kinnitus.html, no header/footer, no pure white */
+body{background:linear-gradient(180deg,rgba(254,254,255,0) 80%,#F2F5FB 100%),url(a/sea.webp) 50% 100%/max(100%,1300px) auto no-repeat,linear-gradient(180deg,#2f4a8a 0%,#5a7cc0 30%,#9db6e0 58%,#dfe8f5 80%)!important;background-attachment:fixed!important;color:#18214c}
+main{width:min(680px,92vw);padding:clamp(28px,7vh,80px) 0}
+.card{background:linear-gradient(180deg,rgba(236,240,250,.96),rgba(244,242,249,.96));text-align:left;padding:clamp(22px,5vw,44px)}
+.tag{font-weight:800;color:#5938cf;letter-spacing:.04em;margin:0 0 10px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.04em;margin:0 0 6px;color:#191c4a;-webkit-text-fill-color:#191c4a;background:none}
+#hello{margin:0;color:#2b3350}
+dl{margin:18px 0 6px}dl div{display:grid;grid-template-columns:34% 1fr;border-bottom:1px solid #d6dcf0;padding:9px 0;gap:10px}dt{color:#535d82;font-size:15px}dd{margin:0;font-weight:650;overflow-wrap:anywhere;font-size:16px}
+.go{margin-top:22px;padding-top:6px}.go h2{margin:0 0 6px}.go p{margin:0 0 16px;color:#2b3350}
+.btn{box-sizing:border-box;text-align:center;max-width:100%;width:100%;background:linear-gradient(135deg,#4b2fd6 0%,#3a22b8 55%,#2a1a8f 100%)!important;color:#fff!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 26px -10px rgba(42,26,143,.7)!important;animation:none!important}
+@media(max-width:520px){dl div{grid-template-columns:1fr;gap:2px}}
 </style></head><body><main><section class="card">
 <p class="tag">AI Kaaspiloot</p><h1>Sinu vastused</h1><p id="hello"></p><dl id="answers"></dl>
-<h2 id="path"></h2><p id="intro"></p><a id="action" class="btn" data-keep></a>
+<div class="go"><h2 id="path"></h2><p id="intro"></p><a id="action" class="btn" data-keep></a></div>
 </section></main><script>
 const el=id=>document.getElementById(id);
 let data={},name="";try{data=JSON.parse(sessionStorage.getItem("aij_summary")||"{}");name=sessionStorage.getItem("aij_n")||""}catch(e){}
 const g=(new URLSearchParams(location.search).get("g")||data.group||"A").toUpperCase();
+/* lever 1 (A, Õpin ise) -> bonus module; lever 2 (B, Teeme koos) -> koolitus; lever 3 (C, Valmislahendus) -> booking page. Same A/B/C as kysimustik.html groupOf_. */
 const paths={A:["Õpin ise","Alusta kolmest lihtsast tööst. Seejärel ühenda oma kalender, e-post ja Google Drive.","Alusta tööd Kaaspiloodiga","juhend/boonus.html"],
 B:["Teeme koos","Vaata, kuidas anda Kaaspiloodile esimesed kolm tööd, ühendada töövahendid ja edasi õppida.","Ava koolituse harjutused","koolitus.html"],
 C:["Valmislahendus","Valmistan Sinu vastuste põhjal ette lahenduse arhitektuuriplaani. Vaatame selle 30-minutilises Zoomi kõnes koos läbi.","Broneeri endale videokõne",location.protocol==="file:"?"broneeri.html":"/kalender/"]};
@@ -85,6 +89,8 @@ if(data.group===g){el("hello").textContent=name?"Aitäh, "+name+"! Siin on Sinu 
 for(const [k,l] of Object.entries({"Valik":"Soovid aega säästa","AI tase":"AI kogemus","Tunnid":"Arvutis päevas","30 päeva":"30 päeva eesmärk","Eelarve":"Sinu valik"})){
 if(!data[k])continue;const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=l;dd.textContent=data[k].replace(/^(DIY|DWY|DFY) · /,"");row.append(dt,dd);el("answers").append(row)}}
 else{el("answers").hidden=true;document.querySelector("h1").textContent="Sinu järgmine samm"}
-const [title,intro,label,url]=paths[g]||paths.A;el("path").textContent=title;el("intro").textContent=intro;el("action").textContent=label;el("action").href=aijLink(url);
+const [title,intro,label,url]=paths[g]||paths.A,gl=(paths[g]?g:"A").toLowerCase();
+el("path").textContent=title;el("intro").textContent=intro;el("action").textContent=label;
+el("action").href=url+"?src=valmis-"+gl;
 el("action").onclick=()=>ph("result_click",{group:g});ph("result_view",{group:g});
 </script></body></html>
