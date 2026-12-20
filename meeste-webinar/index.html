@@ -64,4 +64,8 @@ function u(){n.textContent=Math.min(i()+1,c.length)+" / "+c.length}
 document.getElementById("bp").onclick=function(){r.scrollBy({left:-w(),behavior:"smooth"})};
 document.getElementById("bx").onclick=function(){r.scrollBy({left:w(),behavior:"smooth"})};
 r.addEventListener("scroll",function(){requestAnimationFrame(u)},{passive:true});u()})();
-</script></body></html>
+</script><script id="ph-identify-2012">/* 20.12: tie checkout clicks to a person — identify by email on form send */
+(function(){var done=0;function go(root){if(done||!window.posthog||!posthog.identify)return;var e=(root||document).querySelector('input[type=email],input[name=email]');var v=e&&e.value&&e.value.trim().toLowerCase();if(!v||v.indexOf('@')<1)return;var n=(root||document).querySelector('input[name=name],input[name=nimi],input[autocomplete=name]');try{posthog.identify(v,{email:v,name:n&&n.value||undefined});done=1}catch(x){}}
+document.addEventListener('submit',function(ev){go(ev.target)},true);
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button,[type=submit]');if(b)go(b.closest('form')||document)},true);})();</script>
+</body></html>

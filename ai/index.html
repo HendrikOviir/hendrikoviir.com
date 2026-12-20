@@ -1031,5 +1031,9 @@ section.hero .wheelwrap{transition:transform .3s ease}
 section.hero .wheelwrap:hover .hw-cv{filter:drop-shadow(0 0 22px rgba(255,215,150,.55)) drop-shadow(0 0 6px rgba(20,30,60,.3))}
 </style>
 <script>(function(){var w=document.querySelector("section.hero .wheelwrap"),b=document.getElementById("open");if(!w||!b)return;w.setAttribute("role","button");w.setAttribute("tabindex","0");w.setAttribute("aria-label","Ava vorm");w.removeAttribute("aria-hidden");w.addEventListener("click",function(){b.click()});w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();b.click()}})})();</script>
+<script id="ph-identify-2012">/* 20.12: tie checkout clicks to a person — identify by email on form send */
+(function(){var done=0;function go(root){if(done||!window.posthog||!posthog.identify)return;var e=(root||document).querySelector('input[type=email],input[name=email]');var v=e&&e.value&&e.value.trim().toLowerCase();if(!v||v.indexOf('@')<1)return;var n=(root||document).querySelector('input[name=name],input[name=nimi],input[autocomplete=name]');try{posthog.identify(v,{email:v,name:n&&n.value||undefined});done=1}catch(x){}}
+document.addEventListener('submit',function(ev){go(ev.target)},true);
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button,[type=submit]');if(b)go(b.closest('form')||document)},true);})();</script>
 </body>
 </html>
