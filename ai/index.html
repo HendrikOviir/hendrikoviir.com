@@ -1000,11 +1000,15 @@ section.hero .wheelwrap{width:min(84vw,112svh)!important;top:47%!important}
    var go=function(){if(gone)return;gone=true;location.href=(location.protocol==="file:"?"juhend/index.html":"/ai/juhend/")+"?src="+encodeURIComponent(src)};
    if(hp&&hp.value){setTimeout(go,600);return} /* bot: fake success, nothing sent */
    function fail(){f.removeAttribute("data-sent");if(btn)btn.disabled=false;m.textContent="Saatmine ei õnnestunud. Palun proovi uuesti.";m.classList.add("on")}
-   fetch(RECEIVER_URL,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain"},
-     body:JSON.stringify({Nimi:nm,Email:em,Telefon:tel,Allikas:"ai-juhend",Kanal:src,consent:new Date().toISOString(),hp_k7:""})})
-   .then(r=>r.text()).then(v=>{v=v.trim();if(!["ok","dup"].includes(v))return fail();
-     if(v==="ok"){window.px&&px("track","Lead",{src:src});try{posthog.capture("optin_done",{src:src})}catch(x){}}
-     setTimeout(go,250)}).catch(fail);
+   /* 24.12: iPhones sometimes lose the reply although the lead is saved. Lost or slow reply → send once more (the receiver drops doubles for 10 min) and go on to the guide. */
+   var data=JSON.stringify({Nimi:nm,Email:em,Telefon:tel,Allikas:"ai-juhend",Kanal:src,consent:new Date().toISOString(),hp_k7:""}),over=false,late;
+   function send(mode){var o={method:"POST",keepalive:true,headers:{"Content-Type":"text/plain"},body:data};if(mode)o.mode=mode;return fetch(RECEIVER_URL,o)}
+   function lead(){var k="aij_lead_"+em;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(x){}
+     window.px&&px("track","Lead",{src:src});try{posthog.capture("optin_done",{src:src})}catch(x){}}
+   function done(){if(over)return;over=true;clearTimeout(late);lead();setTimeout(go,400)}
+   function lost(){if(over)return;clearTimeout(late);late=setTimeout(function(){if(navigator.onLine===false){if(over)return;over=true;return fail()}done()},5000);send("no-cors").then(done).catch(function(){if(over)return;over=true;clearTimeout(late);fail()})}
+   late=setTimeout(lost,6000);
+   send().then(function(r){return r.text()}).then(function(v){v=v.trim();if(v==="ok"||v==="dup")return done();if(over)return;over=true;clearTimeout(late);fail()},lost);
   });
  });
 })();
