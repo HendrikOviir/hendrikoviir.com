@@ -71,7 +71,7 @@ $("oktext").textContent=T.ok;$("next").textContent=T.go;
 all(".scale").forEach(function(b){for(var n=1;n<=10;n++){var x=document.createElement("button");x.type="button";x.dataset.v=n;x.textContent=n;b.appendChild(x)}});
 // Known from the opt-in; kept on the phone, so a later visit in another tab does not ask either. Only somebody we cannot know (another device) sees the three fields.
 if(who.email)S.who=who;else if(S.who)who=S.who;else if(location.hostname==="127.0.0.1")who={name:"Proov",email:"proov@example.com",phone:"+372 5200 1020"};save();
-var asks=!who.name||!mail(who.email)||!who.phone;$("contact").hidden=!asks;C.forEach(function(k){$(k).value=who[k]||""});
+var asks=!who.name||!mail(who.email);$("contact").hidden=!asks;C.forEach(function(k){$(k).value=who[k]||""});
 // The time of the consent is the one given on the opt-in page (the receiver takes it for a day). It is never made up: without it the field stays empty.
 var given=Date.parse(who.consent||""),agreed=Math.abs(Date.now()-given)<23*36e5?new Date(given).toISOString():"";
 var need=[function(){return S.area},function(){return S.pain&&S.gap},function(){return S.goal},function(){return S.now&&S.want},function(){return S.will&&(S.way||!document.querySelector("[data-pick=way]"))},function(){return S.money&&(!asks||($("name").value.trim()&&mail($("email").value.trim())&&$("phone").value.trim()))}];
