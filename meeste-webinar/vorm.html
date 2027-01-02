@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="et" class="mehed"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0d0e11">
+<title>Sihi vorm</title>
+<script>(function(t){if(["webinar"].indexOf(t)>0)document.documentElement.classList.add("t-"+t)})(new URLSearchParams(location.search).get("t"))</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:var(--cs)}body{margin:0;min-height:100vh;min-height:100svh;font:400 17px/1.5 var(--f);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.back{position:fixed;inset:0;z-index:-1;background:var(--back)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(620px,100% - 32px);margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 0 0;min-height:66px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}.mark canvas{width:46px;height:46px;display:block}.mark img{height:34px;width:34px;border-radius:50%;display:block}
+.later{all:unset;cursor:pointer;font-size:15px;color:var(--mut);min-height:44px;display:flex;align-items:center;padding:0 4px;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px}.later:hover{color:var(--ink)}
+main{width:min(620px,100% - 32px);margin:0 auto;padding:clamp(10px,4vh,44px) 0 60px}
+.ok{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 12px;font-weight:600;font-size:16px;color:var(--ink)}.ok i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 var(--f);background:var(--okbg);color:var(--okink)}
+h1{font:var(--h);letter-spacing:var(--hl);color:var(--hc);margin:0 0 8px;text-align:center;text-wrap:balance}#lead[hidden]+.card{margin-top:22px}h1[hidden]+#lead[hidden]+.card{margin-top:0}.lead{margin:0 auto 22px;text-align:center;color:var(--mut);max-width:30em;text-wrap:balance}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(20px,5vw,34px)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin:0 0 22px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:2px;background:var(--acc);transition:width .35s ease}
+.step{display:none}.step.on{display:block;animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font:var(--q);margin:0 0 6px;text-wrap:balance;outline:none}.hint{margin:0 0 14px;color:var(--mut);font-size:16px}h2+:not(.hint){margin-top:16px}.step h2:not(:first-child){margin-top:30px}
+textarea,input{width:100%;background:var(--field);color:var(--ink);border:1px solid var(--line2);border-radius:var(--ri);padding:14px 15px;font:inherit}textarea{min-height:84px;resize:none;display:block}textarea:focus,input:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.opts{display:grid;gap:10px;margin-top:16px}.opts.two{grid-template-columns:1fr 1fr}
+.opts button,.scale button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--field);border:1px solid var(--line2);border-radius:var(--ri);transition:border-color .15s,background .15s}.opts button{min-height:56px;padding:12px 16px;display:flex;align-items:center;font-weight:500;line-height:1.3}
+.opts small{display:block;font-size:15px;font-weight:400;color:var(--mut);margin-top:3px}.opts button.on small{color:inherit}
+.opts button:hover,.scale button:hover{border-color:var(--acc)}.opts button.on,.scale button.on{background:var(--on);color:var(--onink);border-color:var(--on)}button:focus-visible{outline:3px solid var(--acc)!important;outline-offset:2px}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}.scale button{height:48px;display:grid;place-items:center;font-weight:600;font-variant-numeric:tabular-nums}.ends{display:flex;justify-content:space-between;color:var(--mut);font-size:15px;margin-top:6px}
+.gap{min-height:78px;margin-top:22px;text-align:center;color:var(--mut)}.gap b{font:var(--h);font-size:46px;line-height:1;color:var(--hc);display:inline-block;margin-right:8px}
+.nav{display:flex;gap:10px;margin-top:28px}.btn{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-height:56px;padding:14px 24px;border-radius:var(--rb);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:17px;background:var(--btn);color:var(--btnink);box-shadow:var(--btnsh);transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.985)}.btn:disabled{opacity:.42;cursor:default;box-shadow:none;filter:none}
+.btn.prev{flex:0 0 58px;padding:0;background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none;font-size:20px}
+.fine{font-size:14.5px;color:var(--mut);margin:16px 0 0;text-align:center}.fine a{color:inherit}.contact{display:grid;gap:10px;margin-top:26px}.hp{position:absolute;left:-9999px}[hidden]{display:none!important}
+.sum{margin:0 0 4px;display:grid;gap:14px}.sum div{display:grid;gap:2px}.sum dt{color:var(--mut);font-size:15px}.sum dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:480px){.opts.two{grid-template-columns:1fr 1fr}.opts button{padding:10px 13px}.scale{gap:4px}.scale button{height:46px;border-radius:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* skins: each one is the look of its own tunnel */
+.naised{--cs:light;--f:-apple-system,"SF Pro Text",system-ui,"Helvetica Neue",sans-serif;--bg:#f6f6f8;--back:radial-gradient(70% 46% at 50% 0,#fbf4e3 0,rgba(251,244,227,0) 100%),repeating-linear-gradient(172deg,rgba(150,130,90,.035) 0 1px,transparent 1px 7px),#f6f6f8;--ink:#141414;--mut:#55534e;--line:rgba(184,134,43,.34);--line2:rgba(150,112,40,.5);--card:#fffdf8;--field:#fbf8f0;--acc:#b8862b;--hc:#96690f;--h:400 clamp(30px,6.4vw,42px)/1.12 Marcellus,serif;--hl:0;--q:400 25px/1.28 Marcellus,serif;--r:24px;--ri:14px;--rb:14px;--sh:0 20px 50px -28px rgba(90,65,15,.4);--btn:linear-gradient(180deg,#1d1b17,#070707);--btnink:#edc566;--btnsh:0 12px 26px -12px rgba(0,0,0,.6);--on:#f0d799;--onink:#1b1408;--okbg:#b8862b;--okink:#fffdf8}
+.mehed{--cs:dark;--f:Inter,-apple-system,system-ui,sans-serif;--bg:#0d0e11;--back:linear-gradient(180deg,rgba(13,14,17,.62),rgba(13,14,17,.9) 60%,#0d0e11),url(a/mees.jpg) 50% 0/cover no-repeat;--ink:#f4f4f5;--mut:#d0d3da;--line:rgba(255,255,255,.15);--line2:rgba(255,255,255,.27);--card:rgba(19,20,25,.93);--field:#22242b;--acc:#ff3349;--hc:#f8f8f9;--h:800 clamp(28px,6vw,38px)/1.12 Inter,system-ui,sans-serif;--hl:-.025em;--q:700 22px/1.3 Inter,system-ui,sans-serif;--r:18px;--ri:10px;--rb:10px;--sh:0 30px 70px -30px #000;--btn:linear-gradient(180deg,#f5233d,#d81530);--btnink:#fff5f6;--btnsh:0 12px 30px -10px rgba(245,35,61,.6);--on:#e01c36;--onink:#fff5f6;--okbg:#e01c36;--okink:#fff5f6}
+.ai{--cs:light;--f:Manrope,-apple-system,system-ui,sans-serif;--bg:#e9eefa;--back:linear-gradient(180deg,rgba(250,250,253,0) 72%,#fafafd 100%),url(a/sea.webp) 50% 100%/max(100%,1300px) auto no-repeat,linear-gradient(180deg,#3d5a9e 0%,#6f8fc9 20%,#a9bfe4 40%,#cfdcf3 62%,#fafafd 100%);--ink:#1b2145;--mut:#434b70;--line:rgba(99,49,251,.17);--line2:rgba(70,62,150,.34);--card:rgba(243,244,252,.96);--field:#fafaff;--acc:#6331fb;--hc:#f8f9ff;--h:700 clamp(29px,6vw,40px)/1.1 Manrope,system-ui,sans-serif;--hl:-.03em;--q:700 22px/1.3 Manrope,system-ui,sans-serif;--r:22px;--ri:13px;--rb:999px;--sh:0 -3px 0 0 #6331fb,0 28px 54px -26px rgba(30,40,110,.55);--btn:radial-gradient(120% 150% at 50% 30%,#8a66ff 0%,#6331fb 48%,#4722cc 100%);--btnink:#f8f8fc;--btnsh:0 12px 28px -12px rgba(75,40,210,.75);--on:#6331fb;--onink:#f8f8fc;--okbg:#88f9c0;--okink:#14263a}
+/* each women's tunnel looks like its own landing page (H 2.01): colours, letters and buttons read from the live pages */
+.t-kogemusohtu{--bg:#f1ddf1;--back:radial-gradient(60% 40% at 50% 34%,rgba(232,178,238,.75),rgba(241,221,241,0)),#f1ddf1;--ink:#1c1027;--mut:#54405f;--line:rgba(122,62,160,.26);--line2:rgba(104,58,134,.46);--card:#fdf6fd;--field:#f9edf9;--acc:#8a46b0;--hc:#7c3aa3;--rb:99px;--btn:linear-gradient(180deg,#3a1e4d,#24122f);--btnink:#f8e2f6;--btnsh:0 14px 28px -12px rgba(70,25,95,.6);--on:#e9b8e6;--onink:#1c1027;--okbg:#8a46b0;--okink:#fdf6fd;--sh:0 20px 50px -28px rgba(90,30,110,.45)}
+.t-naisteohtu{--cs:dark;--bg:#1d0f0c;--back:radial-gradient(70% 40% at 50% 100%,rgba(140,16,34,.5),rgba(29,15,12,0)),linear-gradient(180deg,rgba(29,15,12,.5),#1d0f0c 75%),url(a/kuunlad.jpg) 50% 0/cover no-repeat;--ink:#fbf3ea;--mut:#e3d3c6;--line:rgba(214,174,92,.34);--line2:rgba(222,186,120,.48);--card:rgba(40,18,16,.94);--field:#331a17;--acc:#e0b866;--hc:#f6b3bd;--ri:4px;--rb:3px;--r:10px;--btn:#c0304a;--btnink:#fff6f4;--btnsh:0 14px 30px -12px rgba(200,52,76,.65);--on:#f1d9a0;--onink:#2a0a0e;--okbg:#c0304a;--okink:#fff6f4;--sh:0 30px 60px -30px #000}
+.t-naisteohtu .btn:not(.prev){font-family:Marcellus,serif;font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+.t-ka{--cs:dark;--bg:#05090f;--back:linear-gradient(180deg,rgba(5,9,15,.5),rgba(5,9,15,.86) 70%,#05090f),url(a/lumi.jpg) 50% 0/cover no-repeat;--ink:#f6f8fc;--mut:#d3dae6;--line:rgba(255,231,176,.24);--line2:rgba(255,231,176,.4);--card:rgba(13,20,32,.93);--field:#172234;--acc:#f1cb82;--hc:#ffdf9c;--rb:999px;--btn:linear-gradient(180deg,#ffe7b0,#f5c96a 50%,#e2a93f);--btnink:#2a1a00;--btnsh:0 14px 32px -12px rgba(241,190,90,.6);--on:#f1cb82;--onink:#2a1a00;--okbg:#f1cb82;--okink:#2a1a00;--sh:0 30px 60px -30px #000}
+.t-kompass{--cs:dark;--f:Manrope,system-ui,sans-serif;--bg:#041019;--back:linear-gradient(180deg,rgba(11,42,58,.72),rgba(4,16,25,.93) 75%),url(a/meri.jpg) 50% 50%/cover no-repeat;--ink:#f2f6f8;--mut:#ccd8de;--line:rgba(246,207,120,.26);--line2:rgba(246,207,120,.42);--card:rgba(8,28,41,.94);--field:#10303f;--acc:#f0c066;--hc:#f6cf78;--h:700 clamp(32px,7vw,44px)/1.1 "Cormorant Garamond",serif;--q:700 27px/1.22 "Cormorant Garamond",serif;--r:18px;--ri:10px;--rb:10px;--btn:linear-gradient(180deg,#f6cf78,#e3a93f);--btnink:#0a1222;--btnsh:0 12px 28px -12px rgba(240,180,80,.55);--on:#f6cf78;--onink:#0a1222;--okbg:#f6cf78;--okink:#0a1222;--sh:0 30px 60px -30px #000}
+.t-kompass .btn:not(.prev){font-weight:800}
+.ai .ok,.ai .top,.ai .later{color:#f8f9ff}.ai .lead{color:#f1f4ff}.ai .gap b{color:#4d22d8}.ai .later{text-decoration-color:rgba(255,255,255,.6)}
+</style></head><body><div class="back" aria-hidden="true"></div>
+<header class="top"><div class="mark"><span>Meeste webinar</span></div><button class="later" id="later" type="button">Lõpeta hiljem</button></header>
+<main>
+<p class="ok" id="ok"><i>✓</i><span id="oktext"></span></p>
+<h1 id="h">Üks väike samm veel</h1><p class="lead" id="lead">Vasta ausalt iseendale. Umbes 60 sekundit.</p>
+<div class="card"><div class="bar" role="progressbar" aria-label="Edenemine" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+<section class="step"><h2 tabindex="-1">Hetkeolukord kehas</h2><div class="opts" data-pick="area"><button type="button" data-v="Mõõdukas ülekaal"><span>Mõõdukas ülekaal<small>Tahan võtta alla 3–10 kg ja saada parem lihasjõud.</small></span></button><button type="button" data-v="Suur ülekaal"><span>Suur ülekaal<small>Pean kaotama üle 10 kilo, et tervis ja vorm korda saada.</small></span></button><button type="button" data-v="Lihast on, rasv katab selle ära"><span>Lihast on, rasv katab selle ära<small>Tahan defineeritud lihaseid ja nähtavaid kõhulihaseid.</small></span></button><button type="button" data-v="Kõhn"><span>Kõhn<small>Sile kõht, peenikesed käed-jalad. Tahan rohkem lihast.</small></span></button><button type="button" data-v="Lihast on, kasvataks veel"><span>Lihast on, kasvataks veel<small>Soovin arendada proportsioonis ja jõulist keha.</small></span></button></div></section>
+<section class="step"><h2 tabindex="-1"><label for="pain">Mis on selles praegu kõige raskem?</label></h2><textarea id="pain" maxlength="300"></textarea>
+<h2><label for="gap">Kui järgmised 12 kuud jääb kõik samaks, mis Sul siis kaotsi läheb?</label></h2><textarea id="gap" maxlength="300"></textarea><div class="nav"><button class="btn prev" type="button" data-prev aria-label="Tagasi">←</button><button class="btn" type="button" data-next disabled>Edasi</button></div></section>
+<section class="step"><h2 tabindex="-1"><label for="goal">Kuhu soovid jõuda?</label></h2><p class="hint">Kirjuta nii, nagu see oleks juba tõsi.</p><textarea id="goal" maxlength="300"></textarea><div class="nav"><button class="btn prev" type="button" data-prev aria-label="Tagasi">←</button><button class="btn" type="button" data-next disabled>Edasi</button></div></section>
+<section class="step"><h2 tabindex="-1">Kus oled täna?</h2><div class="scale" data-pick="now"></div><div class="ends"><span>kaugel</span><span>kohal</span></div><h2>Kus tahaksid olla?</h2><div class="scale" data-pick="want"></div><div class="ends"><span>kaugel</span><span>kohal</span></div><p class="gap" id="dist" aria-live="polite"></p><div class="nav"><button class="btn prev" type="button" data-prev aria-label="Tagasi">←</button><button class="btn" type="button" data-next disabled>Edasi</button></div></section>
+<section class="step"><h2 tabindex="-1">Kui suur on Sinu tahe seda teha?</h2><div class="scale" data-pick="will"></div><div class="ends"><span>proovin</span><span>teen ära</span></div><div class="nav"><button class="btn prev" type="button" data-prev aria-label="Tagasi">←</button><button class="btn" type="button" data-next disabled>Edasi</button></div></section>
+<section class="step"><h2 tabindex="-1">Kas Sul on vabu vahendeid, mida soovi korral iseendasse investeerida?</h2><div class="opts" data-pick="money"><button type="button" data-v="jah">Jah, vahendid on olemas</button><button type="button" data-v="umber">On, kuid piiratud hulgal</button><button type="button" data-v="ei">Praegu mitte</button></div>
+<div class="contact" id="contact" hidden><input id="name" type="text" placeholder="Eesnimi" aria-label="Eesnimi" maxlength="60" autocomplete="given-name"><input id="email" type="email" placeholder="E-post" aria-label="E-post" maxlength="120" autocomplete="email"><input id="phone" type="tel" placeholder="Telefon" aria-label="Telefon" maxlength="30" autocomplete="tel"></div><input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="nav"><button class="btn prev" type="button" data-prev aria-label="Tagasi">←</button><button class="btn" type="button" id="send" disabled>Kinnitan</button></div><p class="fine">Vastuseid näeb ainult Hendrik ja tema tiim.</p></section>
+<section class="step"><dl class="sum" id="sum"></dl><div class="nav"><button class="btn" type="button" id="next"></button></div></section>
+</div></main>
+<script>
+// The form after the opt-in. Source: tools/sihi-vorm/form.html, made by build.py. ?t=<tunnel>.
+// The opt-in page hands over name, email, phone and consent (the time of the tick) in sessionStorage "optin" (never in the address). Answers stay on the phone until "Kinnitan".
+(function(){
+var SEND="https://script.google.com/macros/s/AKfycbw5D-Vmuu6p7GuTzK2Da1_aQB_HC3YRmlif4WFjPngDvDw9AcxFDUwle_s9_FN0TtEo/exec",TUNNELS={"webinar": {"ok": "Sinu koht on broneeritud", "go": "Vaata webinari infot", "next": "aitah.html", "src": "vorm-mees-webinar"}},Q=new URLSearchParams(location.search),T=TUNNELS[Q.get("t")]||TUNNELS[Object.keys(TUNNELS)[0]],NAME=TUNNELS[Q.get("t")]?Q.get("t"):Object.keys(TUNNELS)[0],KEY="sihivorm."+NAME;
+var $=function(i){return document.getElementById(i)},all=function(s,r){return [].slice.call((r||document).querySelectorAll(s))},S={i:0},who={};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}try{who=JSON.parse(sessionStorage.getItem("optin")||"{}")||{}}catch(e){}
+var steps=all(".step"),LAST=steps.length-1,FIELDS=["pain","gap","goal"],C=["name","email","phone"],mail=function(s){return /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i.test(s||"")};
+var save=function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+$("oktext").textContent=T.ok;$("next").textContent=T.go;
+all(".scale").forEach(function(b){for(var n=1;n<=10;n++){var x=document.createElement("button");x.type="button";x.dataset.v=n;x.textContent=n;b.appendChild(x)}});
+// Known from the opt-in; kept on the phone, so a later visit in another tab does not ask either. Only somebody we cannot know (another device) sees the three fields.
+if(who.email)S.who=who;else if(S.who)who=S.who;else if(location.hostname==="127.0.0.1")who={name:"Proov",email:"proov@example.com",phone:"+372 5200 1020"};save();
+var asks=!who.name||!mail(who.email)||!who.phone;$("contact").hidden=!asks;C.forEach(function(k){$(k).value=who[k]||""});
+// The time of the consent is the one given on the opt-in page (the receiver takes it for a day). It is never made up: without it the field stays empty.
+var given=Date.parse(who.consent||""),agreed=Math.abs(Date.now()-given)<23*36e5?new Date(given).toISOString():"";
+var need=[function(){return S.area},function(){return S.pain&&S.gap},function(){return S.goal},function(){return S.now&&S.want},function(){return S.will&&(S.way||!document.querySelector("[data-pick=way]"))},function(){return S.money&&(!asks||($("name").value.trim()&&mail($("email").value.trim())&&$("phone").value.trim()))}];
+function paint(){all("[data-pick]").forEach(function(b){all("button",b).forEach(function(x){var on=String(S[b.dataset.pick])===x.dataset.v;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)})});
+ var d=$("dist");d.textContent="";if(S.now&&S.want){var n=S.want-S.now;if(n>0){var b=document.createElement("b");b.textContent=n;d.append(b,n===1?"samm vahet":"sammu vahet")}else d.textContent="Sa oled juba kohal."}
+ steps.forEach(function(s,k){var x=s.querySelector("[data-next]");if(x)x.disabled=!need[k]()});$("send").disabled=!need[5]()}
+function show(i,quiet){S.i=i;save();steps.forEach(function(s,k){s.classList.toggle("on",k===i)});var p=Math.round(i/LAST*100),bar=document.querySelector(".bar");bar.firstElementChild.style.width=Math.max(4,p)+"%";bar.setAttribute("aria-valuenow",p);
+ $("lead").hidden=i>0;$("ok").hidden=i>0;$("h").hidden=i>0&&i<LAST;$("later").hidden=i===LAST;if(i===LAST)done();paint();all("textarea",steps[i]).forEach(fit);if(!quiet){scrollTo(0,0);var h=steps[i].querySelector("h2");if(h)h.focus({preventScroll:true})}}
+function fit(t){t.style.height="auto";t.style.height=Math.max(84,t.scrollHeight+2)+"px"}
+FIELDS.forEach(function(k){$(k).value=S[k]||"";$(k).addEventListener("input",function(){S[k]=this.value.trim();fit(this);save();paint()})});C.forEach(function(k){$(k).addEventListener("input",paint)});
+var wait;all("[data-pick]").forEach(function(b){b.addEventListener("click",function(e){var x=e.target.closest("button");if(!x)return;var k=b.dataset.pick,v=x.dataset.v;S[k]=/^\d+$/.test(v)?+v:v;save();paint();clearTimeout(wait);if(k==="area")wait=setTimeout(function(){if(S.i===0)show(1)},260)})});
+all("[data-next]").forEach(function(b){b.onclick=function(){show(S.i+1)}});all("[data-prev]").forEach(function(b){b.onclick=function(){show(S.i-1)}});
+function leave(){save();location.href=T.next+(Q.get("src")?(T.next.indexOf("?")<0?"?":"&")+"src="+encodeURIComponent(Q.get("src")):"")}
+$("later").onclick=leave;$("next").onclick=leave;
+// 21.12 tier rule of the Sihi form, unchanged: money + will + how clear goal and pain are
+function tier(d){var n=Math.max(0,d.want-d.now),t=function(s){return(s||"").length>=15},c=(t(d.goal)?1:0)+(t(d.pain)||t(d.gap)?1:0)+(n>=3?1:0),m=d.money==="jah"?3:d.money==="umber"?1:0,w=d.will>=9?4:d.will>=7?3:d.will>=5?2:d.will>=3?1:0;return{tier:d.money==="jah"&&d.will>=7&&c>=2?"top":d.money==="ei"&&d.will<=4?"low":"middle",score:Math.max(1,m+w+c)}}
+$("send").onclick=function(){var c=asks?{name:$("name").value.trim(),email:$("email").value.trim(),phone:$("phone").value.trim()}:who,now=new Date().toISOString(),d={kind:"s25",ts:now,consent:agreed,src:T.src+(Q.get("src")?"-"+Q.get("src").replace(/[^\w-]/g,"").slice(0,20):""),name:c.name,email:c.email,phone:c.phone,area:S.area,goal:S.goal,pain:S.pain,gap:S.gap,now:S.now,want:S.want,will:S.will,way:S.way||"",money:S.money,website:$("website").value};
+ Object.assign(d,tier(d));S.name=c.name;S.who=c;window.__sent=d;
+ // Men: the same answers as a row of the men's Tööleht tab (its receiver goes by the column names and needs no consent time)
+ if(NAME==="webinar")d={Nimi:d.name,Email:d.email,Telefon:d.phone,Allikas:"meeste-webinar-13-01 · vorm · "+(Q.get("src")||"lp").replace(/[^\w-]/g,"").slice(0,40),Valik:"tooleht mehed","Keha":d.area,"Siht 90p":d.goal,"Kõige raskem":d.pain+" · Kui jääb samaks: "+d.gap,"Rahul vormiga":d.now,"Soov 90p":d.want,"Tahe":d.will,"Vahendid":{jah:"Jah, vahendid on olemas",umber:"On, kuid piiratud hulgal",ei:"Praegu mitte"}[d.money],hp_k7:d.website};window.__row=d;
+ if(SEND&&!S.sent&&location.protocol==="https:"){try{fetch(SEND,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify(d)})}catch(e){}}
+ S.sent=now;show(LAST)};
+function done(){$("h").textContent="Aitäh"+(S.name?", "+S.name.split(" ")[0]:"")+"!";var l=$("sum");l.textContent="";[["Sinu siht",S.goal],["Kõige raskem praegu",S.pain],["Distants",S.now+" → "+S.want],["Tahe",S.will+" / 10"]].concat(S.way?[["Soovin",all("[data-pick=way] button").filter(function(x){return x.dataset.v===S.way})[0].textContent]]:[]).forEach(function(r){var b=document.createElement("div"),t=document.createElement("dt"),v=document.createElement("dd");t.textContent=r[0];v.textContent=r[1];b.append(t,v);l.append(b)})}
+show(S.sent?LAST:Math.min(S.i||0,LAST-1),true);
+})();
+</script><script id="telchk">/* tel-check v2 (27.12.2026): stops made-up phone numbers before any of our forms sends. Source: tools/tel-check, put into pages by apply.py */
+(function(){
+  // '' = fine, 'cc' = country code missing, 'odd' = strange length, 'bad' = made up. Only 'bad' is a wall; 'cc' and 'odd' warn once, the same number passes the second time
+  function check(v){
+    v=String(v||"").trim();if(!v)return"";
+    if(/[a-zõäöü]/i.test(v))return"bad";
+    var plus=/^\s*(\+|00)/.test(v),d=v.replace(/\D/g,"");if(/^00/.test(v.replace(/\s/g,"")))d=d.slice(2);
+    if(!plus&&/^372\d{7,8}$/.test(d)){plus=true}
+    var ee=!plus||/^372/.test(d),n=plus?(ee?d.slice(3):d):d;
+    if(fake(n))return"bad";
+    if(ee&&n.charAt(0)==="0"&&n.length<9)n=n.replace(/^0+/,"");
+    if(fake(n))return"bad";
+    if(ee&&(/^5\d{6,7}$/.test(n)||/^8[1-4]\d{5,6}$/.test(n)||/^(3[2-9]|4[3-8]|6\d|7[1-9]|88)\d{5}$/.test(n)))return"";
+    if(plus&&!/^372/.test(d))return d.length>=8&&d.length<=15?"":"odd";
+    if(!plus&&/^(358|46|47|45|49|44|371|370|353|34|33|39|41|43|31|32|48|61|1)\d{7,12}$/.test(d)&&d.length>=10)return"";
+    if(!plus&&d.length>=9&&d.length<=12)return"cc";
+    return d.length>=6?"odd":"bad";
+  }
+  function fake(n){
+    if(/^(\d)\1+$/.test(n)||/^\d(\d)\1{5,}$/.test(n)||/(\d)\1{6,}/.test(n))return true;     // 5555555, 50000000
+    if(/^(\d{0,2})(0?1234567|2345678|9876543|7654321)/.test(n))return true; // counting
+    return /^\d?(123456|654321)\d?$/.test(n)||/^(\d\d)\1{2,}\d?$/.test(n);                     // 5123456, 565656
+  }
+  var SEND="#go,#send,#r-call-send,#r-send,[type=submit]",
+      en=(document.documentElement.lang||"").slice(0,2)==="en",
+      T=en?{bad:"This number doesn't look right. Please check it, so we can reach you.",odd:"Please check this number once more, so we can reach you.",cc:"Please add your country code, for example +358."}
+          :{bad:"See number ei tundu õige. Kontrolli see üle, et saaksime Sinuga ühendust.",odd:"Palun vaata see number veel korra üle, et saaksime Sinuga ühendust.",cc:"Kui see ei ole Eesti number, lisa ette riigikood, näiteks +358."};
+  function css(){if(document.getElementById("telck"))return;var s=document.createElement("style");s.id="telck";
+    s.textContent=".tel-bad{outline:2px solid #e0533f!important;outline-offset:1px;animation:telsh .38s}.tel-msg{display:block;margin:7px 2px 9px;padding:9px 13px;border-radius:11px;background:#b8392c;color:#fff4f1;font-size:15px;line-height:1.4;font-weight:600;text-align:left}@keyframes telsh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}@media(prefers-reduced-motion:reduce){.tel-bad{animation:none}}";document.head.appendChild(s)}
+  function msg(i,t){css();var m=i.__tm;if(!t){i.classList.remove("tel-bad");i.removeAttribute("aria-invalid");if(m)m.remove();i.__tm=null;return}
+    if(!m){m=i.__tm=document.createElement("span");m.className="tel-msg";m.setAttribute("role","alert");i.insertAdjacentElement("afterend",m)}
+    m.textContent=t;i.setAttribute("aria-invalid","true");i.classList.remove("tel-bad");void i.offsetWidth;i.classList.add("tel-bad")}
+  function seen(i){return i.offsetParent!==null&&!i.disabled}
+  function stop(ev,root){var a=(root||document).querySelectorAll("input[type=tel]");for(var k=0;k<a.length;k++){var r=seen(a[k])?check(a[k].value):"";if(r&&r!=="bad"){if(a[k].__told===a[k].value)r="";else a[k].__told=a[k].value}
+      if(!r&&a[k].__tm)msg(a[k],"");
+      if(r){ev.preventDefault();ev.stopImmediatePropagation();msg(a[k],T[r]);a[k].focus();try{window.posthog&&posthog.capture&&posthog.capture("phone_blocked",{why:r})}catch(x){}return true}}}
+  document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest(SEND);if(b)stop(ev,b.form||(b.closest&&b.closest("form")))},true);
+  document.addEventListener("submit",function(ev){stop(ev,ev.target)},true);
+  document.addEventListener("focusout",function(ev){var i=ev.target;if(i&&i.type==="tel"){var r=check(i.value);if(i.__told===i.value&&r!=="bad")r="";msg(i,r?T[r]:"")}},true);
+  document.addEventListener("input",function(ev){var i=ev.target;if(i&&i.type==="tel"&&i.__tm&&!check(i.value))msg(i,"")},true);
+  window.telCheck=check;
+})();</script></body></html>

@@ -8,7 +8,7 @@ else{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.
 window.px=function(){try{fbq.apply(null,arguments)}catch(e){}};px('track','PageView')})();
 </script>
 <meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#111217">
-<title>Sinu tööleht · Meeste tervise kuu webinar</title>
+<title>Sinu tööleht · Meeste webinar</title>
 <link rel="stylesheet" href="joux.css?v=12">
 <style>
 main{max-width:560px;margin:0 auto;padding:22px 16px 40px}
@@ -59,7 +59,7 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 posthog.init('phc_nYeFET3DW6aNxjxe8SU9pGXSGdHgKDZSk2PjH43KQELD',{api_host:'https://eu.i.posthog.com',person_profiles:'identified_only'}),posthog.register({tunnel:"Meeste webinar"});</script>
 </head><body>
 <main>
-  <span class="kick">Meeste tervise kuu webinar</span>
+  <span class="kick">Meeste webinar</span>
   <div class="stp" id="stp"><div class="fill" id="fill"></div>
     <div class="st"><i>1</i><b>Fookus</b></div><div class="st"><i>2</i><b>Siht</b></div><div class="st"><i>3</i><b>Distants</b></div><div class="st"><i>4</i><b>Takistused</b></div><div class="st"><i>5</i><b>Tahe</b></div>
   </div>
@@ -139,8 +139,8 @@ const steps = [...document.querySelectorAll(".step")], dots = [...document.query
 const need = [() => area && body, () => val("f-goal") && val("f-life") && val("f-pain"), () => val("f-gap"), () => money && val("f-drain"), () => val("f-ready") && val("f-name") && emailOk(val("f-email")) && nextc];
 function refresh(){ steps.forEach((s, k) => { const b = s.querySelector("[data-next]"); if (b) b.disabled = !need[k](); }); $("send").disabled = !need[4](); }
 function show(i){ cur = i; steps.forEach((s, k) => s.classList.toggle("on", k === i));
-  dots.forEach((d, k) => { d.classList.toggle("done", k < i); d.classList.toggle("now", k === i); d.querySelector("i").textContent = k < i ? "✓" : k + 1; });
-  $("fill").style.width = "calc((100% - 32px) * " + Math.min(i, 4) / 4 + ")";
+  dots.forEach((d, k) => { const n = dot(i); d.classList.toggle("done", k < n); d.classList.toggle("now", k === n); d.querySelector("i").textContent = k < n ? "✓" : k + 1; });
+  $("fill").style.width = "calc((100% - 32px) * " + Math.min(dot(i), dots.length - 1) / (dots.length - 1) + ")";
   $("h").textContent = HEAD[i][0]; $("lead").textContent = HEAD[i][1]; refresh(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function chooser(id, set){ const box = $(id); box.querySelectorAll("button").forEach(b => b.onclick = () => { box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); set(b.dataset.v); refresh(); }); }
 const auto1 = () => setTimeout(() => { if (cur === 0 && area && body) show(1); }, 300);
@@ -149,30 +149,39 @@ const gap = () => { $("gap-n").textContent = Math.max(0, $("r-want").value - $("
 ["now","want","energy","will"].forEach(k => { const r = $("r-" + k); r.oninput = () => { $("r-" + k + "-v").textContent = r.value; gap(); }; });
 $("r-people").oninput = () => $("r-people-v").textContent = $("r-people").value + " h";
 const hrs = n => n == 1 ? "1 kord" : n + " korda"; $("r-time").oninput = () => $("r-time-v").textContent = hrs(+$("r-time").value);
-document.querySelectorAll("[data-next]").forEach(b => b.onclick = () => show(cur + 1));
-document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(cur - 1));
+document.querySelectorAll("[data-next]").forEach(b => b.onclick = () => show(jump(cur, 1)));
+document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => show(jump(cur, -1)));
 document.addEventListener("input", e => { if (e.target.tagName === "TEXTAREA") { e.target.style.height = "auto"; e.target.style.height = e.target.scrollHeight + 2 + "px"; } refresh(); });
 (function(){ const e = Q.get("e"); if (e && emailOk(e)) $("f-email").value = e; })();
 const AREA = { rasv: "Rasv alla", lihas: "Lihaste kasv" }, BODY = { suur: "Suur ülekaal", mood: "Mõõdukas ülekaal", kaetud: "Lihast on, rasv katab selle ära", kohn: "Kõhn", kasvataks: "Lihast on, kasvataks veel" }, NEXT = { kohe: "Liitun kohe", video: "Videokõne", telefon: "Telefonikõne", tekst: "Tekst / e-kiri", aeg: "Vajan aega / FB grupp" }, MONEY = { jah: "Jah, vahendid on olemas", umber: "On, kuid piiratud hulgal", ei: "Praegu mitte" };
 $("send").onclick = () => {
   if ($("send").disabled || $("send").dataset.sent) return; $("send").dataset.sent = "1"; $("send").disabled = true;
   const src = Q.get("src") || Q.get("utm_source") || "email";
-  const d = { Nimi: val("f-name"), Email: val("f-email"), Telefon: val("f-phone"), Allikas: "meeste-webinar-27-11 · tooleht · " + src, Valik: "tooleht mehed",
+  const d = { Nimi: val("f-name"), Email: val("f-email"), Telefon: val("f-phone"), Allikas: "meeste-webinar-13-01 · tooleht · " + src, Valik: "tooleht mehed",
     "Eesmärk": AREA[area], "Keha": BODY[body], "Siht 90p": val("f-goal"), "Elu siis": val("f-life"), "Kõige raskem": val("f-pain"), "Rahul vormiga": +$("r-now").value, "Soov 90p": +$("r-want").value,
     "Mis saab võimalikuks": val("f-gap"), "Trenne nädalas": +$("r-time").value, "Energia": +$("r-energy").value, "Takistus": val("f-drain"), "Uni (h)": +$("r-people").value,
     "Vahendid": MONEY[money], "Tahe": +$("r-will").value, "Valmis": val("f-ready"), "Jätkamine": NEXT[nextc], hp_k7: val("r-hp") };
-  if (!d.hp_k7) { try { fetch(ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(d) }); } catch (x) {} }
+  if (!d.hp_k7 && location.hostname === "hendrikoviir.com") { try { fetch(ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: JSON.stringify(d) }); } catch (x) {} }
   const rows = [["Eesmärk", d["Eesmärk"]], ["Keha", d["Keha"]], ["Siht 90 päeva pärast", d["Siht 90p"], "goal"], ["Elu siis", d["Elu siis"]], ["Kõige raskem trennis ja toidus", d["Kõige raskem"]],
     ["Vormiga rahul", d["Rahul vormiga"] + " → " + d["Soov 90p"] + " (" + Math.max(0, d["Soov 90p"] - d["Rahul vormiga"]) + " sammu)"], ["Mis saab võimalikuks", d["Mis saab võimalikuks"]],
     ["Trenne nädalas", hrs(d["Trenne nädalas"])], ["Energia", d["Energia"] + "/10"], ["Takistus", d["Takistus"]], ["Uni", d["Uni (h)"] + " h"], ["Vahendid", d["Vahendid"]],
     ["Tahe", d["Tahe"] + "/10"], ["Valmis", d["Valmis"]], ["Jätkamine", d["Jätkamine"]]];
-  $("sum").innerHTML = rows.map(r => '<div><small>' + r[0] + '</small><span></span></div>').join("");
+  if (known) rows.splice(6, 1); $("sum").innerHTML = rows.map(r => '<div><small>' + r[0] + '</small><span></span></div>').join("");
   [...$("sum").querySelectorAll("span")].forEach((el, k) => el.textContent = rows[k][1]);
   $("s-area").textContent = d["Eesmärk"]; $("s-goal").textContent = d["Siht 90p"];
   $("s-dist").textContent = d["Rahul vormiga"] + " → " + d["Soov 90p"]; $("s-en").textContent = d["Energia"] + "/10"; $("s-will").textContent = d["Tahe"] + "/10";
   $("more").onclick = () => { const h = $("sum").hidden; $("sum").hidden = !h; $("more").textContent = h ? "Peida ▴" : "Kõik vastused ▾"; };
   if (nextc === "kohe") $("s-shop").style.display = "block"; setTimeout(() => show(5), 300);
 };
+let known = null, who = {}; try { const f = JSON.parse(localStorage.getItem("sihivorm.webinar") || "{}"); who = f.who || {}; if (f.sent && f.pain && f.now && f.want && f.will && f.money) known = f; } catch (e) {}
+const hide = id => { const x = $(id), m = x.closest(".meter"); (m ? [m] : [x, x.previousElementSibling]).forEach(e => e.style.display = "none"); };
+[["f-name", who.name], ["f-email", who.email], ["f-phone", who.phone]].forEach(([id, v]) => { if (v) { $(id).value = v; hide(id); } });
+if (known) {
+  body = Object.keys(BODY).find(k => BODY[k] === known.area) || ""; if (body) { hide("c-body"); HEAD[0][1] = "Vali oma eesmärk."; }
+  money = known.money; hide("c-money"); $("f-pain").value = known.pain; hide("f-pain"); $("r-will").value = known.will; hide("r-will"); $("r-now").value = known.now; $("r-want").value = known.want;
+  need[2] = () => true; dots[2].remove(); dots.splice(2, 1); HEAD[3][1] = "Trenn, energia ja uni. Nähtav takistus on ületatav.";
+}
+const jump = (i, by) => known && i + by === 2 ? i + 2 * by : i + by, dot = i => known && i > 2 ? i - 1 : i;
 show(0);
 </script><script id="telchk">/* tel-check v2 (27.12.2026): stops made-up phone numbers before any of our forms sends. Source: tools/tel-check, put into pages by apply.py */
 (function(){
